@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { site } from "@/lib/site";
-import { asset } from "@/lib/asset";
 import WhyUs from "@/components/WhyUs";
+import PhotoMosaic from "@/components/PhotoMosaic";
+import PageHeader from "@/components/PageHeader";
+import FestiveBackdrop from "@/components/FestiveBackdrop";
+import { festive } from "@/lib/festive";
+
+/** Festive stat colours — ruby, sapphire, saffron, pine. */
+const STAT_COLORS = ["text-ruby", "text-sapphire", "text-saffron", "text-brand"];
 
 export const metadata: Metadata = {
   title: "About",
@@ -23,28 +28,12 @@ const stats = [
 export default function AboutPage() {
   return (
     <>
-      {/* Header */}
-      <section className="bg-bg">
-        <div className="container-px py-16 md:py-24">
-          <p className="eyebrow">About us</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight tracking-tight text-ink md:text-6xl">
-            A Chennai team that ships on time.
-          </h1>
-        </div>
-      </section>
+      <PageHeader eyebrow="About us" title="A Chennai team that ships on time." />
 
       {/* Story */}
       <section className="bg-surface py-14 md:py-20">
         <div className="container-px grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-md">
-            <Image
-              src={asset("/team.svg")}
-              alt="The Rainbow Gate team assembling and packing branded corporate gift orders in Chennai"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <PhotoMosaic ids={["combos/2107", "bags/2975", "bluetooth-speakers/3016", "combos/2558"]} />
           <div className="max-w-xl space-y-5 text-lg leading-relaxed text-ink-muted">
             <p>
               Rainbow Gate has been helping HR, admin, and marketing teams
@@ -71,10 +60,14 @@ export default function AboutPage() {
       <section className="bg-bg py-14 md:py-20">
         <div className="container-px">
           <dl className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            {stats.map((stat) => (
+            {stats.map((stat, i) => (
               <div key={stat.label}>
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-serif text-4xl text-brand md:text-5xl">
+                <dd
+                  className={`font-serif text-4xl md:text-5xl ${
+                    festive.enabled ? STAT_COLORS[i % STAT_COLORS.length] : "text-brand"
+                  }`}
+                >
                   {stat.value}
                 </dd>
                 <p className="mt-2 text-sm text-ink-muted">{stat.label}</p>
@@ -88,8 +81,11 @@ export default function AboutPage() {
       <WhyUs />
 
       {/* CTA */}
-      <section className="section-py bg-brand text-white">
-        <div className="container-px text-center">
+      <section
+        className={`relative overflow-hidden section-py text-white ${festive.enabled ? "" : "bg-brand"}`}
+      >
+        <FestiveBackdrop tone="ruby" snow />
+        <div className="container-px relative text-center">
           <h2 className="mx-auto max-w-2xl font-serif text-3xl tracking-tight md:text-4xl">
             Let&apos;s plan your next gift.
           </h2>
@@ -100,7 +96,11 @@ export default function AboutPage() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-brand transition-colors hover:bg-white/90"
+              className={
+                festive.enabled
+                  ? "btn-gold"
+                  : "inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-brand transition-colors hover:bg-white/90"
+              }
             >
               Request a Quote
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

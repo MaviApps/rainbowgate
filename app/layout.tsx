@@ -3,7 +3,10 @@ import { DM_Serif_Display, Inter } from "next/font/google";
 import { site } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FestiveBanner from "@/components/FestiveBanner";
+import { festive } from "@/lib/festive";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
+import FestivePopup from "@/components/FestivePopup";
 import "./globals.css";
 
 // Display face for headings & eyebrows. Single weight is all DM Serif ships.
@@ -98,7 +101,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${dmSerif.variable} ${inter.variable}`}>
-      <body className="bg-bg font-sans text-ink antialiased">
+      <body
+        className={`bg-bg font-sans text-ink antialiased ${festive.enabled ? "festive" : ""}`}
+      >
         <script
           type="application/ld+json"
           // Organization schema — feeds rich results and disambiguates the brand.
@@ -112,10 +117,12 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <FestiveBanner />
         <Header />
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppFloatingButton />
+        <FestivePopup />
       </body>
     </html>
   );

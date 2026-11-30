@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/lib/site";
-import { categories } from "@/lib/products";
+import { collections } from "@/lib/catalog";
 import Logo from "./Logo";
+import { festive } from "@/lib/festive";
+import FestiveBackdrop from "./FestiveBackdrop";
+import HollySprig from "./HollySprig";
 
 const companyLinks = [
   { label: "About", href: "/about" },
@@ -12,8 +15,24 @@ const companyLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white/80">
-      <div className="container-px py-16 md:py-20">
+    <footer className="relative overflow-hidden bg-ink text-white/80">
+      <FestiveBackdrop tone="pine" />
+      {festive.enabled && <div aria-hidden="true" className="ribbon-stripe relative h-1.5" />}
+      <div className="container-px relative py-16 md:py-20">
+        {festive.enabled && (
+          <div className="mb-12 flex flex-col items-start justify-between gap-4 border-b border-white/10 pb-10 sm:flex-row sm:items-center">
+            <p className="flex items-center gap-3 font-serif text-3xl md:text-4xl">
+              <HollySprig className="hidden h-12 w-auto sm:block" />
+              <span>
+                <span className="text-foil">Season&apos;s greetings</span>{" "}
+                <span className="text-white">from Rainbow Gate.</span>
+              </span>
+            </p>
+            <Link href="/contact" className="btn-gold shrink-0">
+              Plan your festive order
+            </Link>
+          </div>
+        )}
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
@@ -30,10 +49,10 @@ export default function Footer() {
               Products
             </h2>
             <ul className="mt-4 space-y-3 text-sm">
-              {categories.map((category) => (
+              {collections.map((category) => (
                 <li key={category.slug}>
                   <Link
-                    href={`/products#${category.slug}`}
+                    href={`/products/#${category.slug}`}
                     className="text-white/70 transition-colors hover:text-white"
                   >
                     {category.name}

@@ -1,4 +1,7 @@
 import { Quote } from "lucide-react";
+import { festive } from "@/lib/festive";
+import FestiveBackdrop from "./FestiveBackdrop";
+import StarDivider from "./StarDivider";
 
 // Placeholder testimonials. Replace with real, attributable client quotes
 // (see README — TODOs) before launch.
@@ -27,19 +30,24 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
+  const on = festive.enabled;
   return (
-    <section className="section-py bg-brand/5">
-      <div className="container-px">
+    <section className={`relative overflow-hidden section-py ${on ? "text-white" : "bg-brand/5"}`}>
+      <FestiveBackdrop tone="ruby" snow />
+      <div className="container-px relative">
         <div className="max-w-2xl">
-          <h2 className="font-serif text-4xl tracking-tight text-ink md:text-5xl">
+          <h2 className={`font-serif text-4xl tracking-tight md:text-5xl ${on ? "text-white" : "text-ink"}`}>
             What clients say.
           </h2>
+          <StarDivider />
         </div>
 
         <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {testimonials.map((t) => (
             <li key={t.name}>
-              <figure className="flex h-full flex-col rounded-lg border border-border bg-surface p-7 shadow-sm">
+              <figure className={`flex h-full flex-col rounded-lg border p-7 shadow-sm ${
+                  on ? "border-[#c9a961]/40 bg-[#fffdf8] shadow-lg" : "border-border bg-surface"
+                }`}>
                 <Quote
                   className="h-7 w-7 text-accent"
                   aria-hidden="true"

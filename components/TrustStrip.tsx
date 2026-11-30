@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { asset } from "@/lib/asset";
+import { festive } from "@/lib/festive";
 
 // Placeholder client marks. Replace the files in /public/logos with real,
 // permission-cleared client logos and update the names below.
@@ -14,7 +15,11 @@ const clients = [
 
 export default function TrustStrip() {
   return (
-    <section className="border-y border-border bg-surface py-12">
+    <section
+      className={`relative py-12 ${festive.enabled ? "bg-[#fffdf8]" : "border-y border-border bg-surface"}`}
+    >
+      {festive.enabled && <div aria-hidden="true" className="rule-gold absolute inset-x-0 top-0 h-px" />}
+      {festive.enabled && <div aria-hidden="true" className="rule-gold absolute inset-x-0 bottom-0 h-px" />}
       <div className="container-px">
         <p className="text-center text-sm font-medium uppercase tracking-[0.16em] text-ink-muted">
           Trusted by teams across India

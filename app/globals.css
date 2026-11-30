@@ -13,6 +13,25 @@
   --color-brand-soft: #2d5f4a;
   --color-accent: #c9a961; /* warm gold — highlights only */
   --color-border: #e8e4dc;
+
+  /* Seasonal (Christmas & New Year) jewel palette — echoes the logo's
+     blue / orange / red arches, set against pine green and champagne gold. */
+  --color-festive: #9b1b30; /* ruby */
+  --color-festive-deep: #0f2a1f; /* pine night */
+  --color-ruby-deep: #5c0f1f;
+  --color-sapphire: #1f4c80;
+  --color-sapphire-deep: #0e2340;
+  --color-saffron: #e37416;
+  --color-gold-light: #ead9a8;
+}
+
+/* When the season is on, warm the whole site a touch. */
+body.festive {
+  --color-bg: #fbf6ec; /* champagne cream */
+  --color-border: #eadfc9;
+}
+body.festive .eyebrow {
+  color: var(--color-festive);
 }
 
 @layer base {
@@ -59,5 +78,119 @@
 
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium text-ink transition-colors duration-200 ease-out hover:bg-ink hover:text-white;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-festive-deep transition-colors duration-200 ease-out hover:bg-[#d8bb78];
+  }
+}
+
+/* ---------- Festive: textures & accents ---------- */
+
+/* Champagne-gold foil text */
+.text-foil {
+  background: linear-gradient(100deg, #b8913f 0%, #ead9a8 35%, #c9a961 55%, #f3e6bf 75%, #b8913f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scattered four-point stars — gold, very low contrast. */
+.bg-stars {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23c9a961'%3E%3Cpath d='M20 12l1.6 6.4L28 20l-6.4 1.6L20 28l-1.6-6.4L12 20l6.4-1.6z' opacity='.55'/%3E%3Cpath d='M110 40l1 4 4 1-4 1-1 4-1-4-4-1 4-1z' opacity='.45'/%3E%3Cpath d='M70 100l1.3 5.2 5.2 1.3-5.2 1.3L70 113l-1.3-5.2-5.2-1.3 5.2-1.3z' opacity='.5'/%3E%3Ccircle cx='140' cy='120' r='1.4' opacity='.6'/%3E%3Ccircle cx='40' cy='70' r='1' opacity='.5'/%3E%3Ccircle cx='125' cy='10' r='1' opacity='.4'/%3E%3Ccircle cx='15' cy='140' r='1.2' opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Fine gold rule used on headers/footers */
+.rule-gold {
+  background: linear-gradient(90deg, transparent, #c9a961 20%, #ead9a8 50%, #c9a961 80%, transparent);
+}
+
+/* Ribbon stripe — ruby / gold / sapphire / saffron / pine, like wrapping. */
+.ribbon-stripe {
+  background: repeating-linear-gradient(
+    90deg,
+    #9b1b30 0 56px,
+    #c9a961 56px 60px,
+    #1f4c80 60px 116px,
+    #c9a961 116px 120px,
+    #e37416 120px 176px,
+    #c9a961 176px 180px,
+    #1b4332 180px 236px,
+    #c9a961 236px 240px
+  );
+}
+
+/* ---------- Festive: snowfall ---------- */
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.8;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-6px, 105vh, 0);
+  }
+}
+
+/* Gentle sway for hanging ornaments. */
+.ornament-sway {
+  transform-origin: top center;
+  animation: ornament-sway 6s ease-in-out infinite;
+}
+
+@keyframes ornament-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+/* Gold sparkle stars */
+.twinkle {
+  opacity: 0;
+  animation: twinkle 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgba(234, 217, 168, 0.8));
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle {
+    animation: none;
+  }
+  .twinkle {
+    opacity: 0.6;
+  }
+  .snowflake {
+    display: none;
+  }
+  .ornament-sway {
+    animation: none;
   }
 }

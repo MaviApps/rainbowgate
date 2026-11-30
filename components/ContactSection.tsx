@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppFloatingButton";
+import FestiveBackdrop from "./FestiveBackdrop";
+import StarDivider from "./StarDivider";
 
 type Status = "idle" | "success" | "error";
 
@@ -65,13 +67,15 @@ export default function ContactSection({
   )}&z=15&output=embed`;
 
   return (
-    <section id="contact" className="section-py bg-surface">
-      <div className="container-px">
+    <section id="contact" className="relative overflow-hidden section-py bg-surface">
+      <FestiveBackdrop tone="cream" />
+      <div className="container-px relative">
         <div className="max-w-2xl">
           <p className="eyebrow">Get a quote</p>
           <h2 className="mt-4 font-serif text-4xl tracking-tight text-ink md:text-5xl">
             Tell us what you need.
           </h2>
+          <StarDivider />
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">
             Share a few details and we&apos;ll come back with product ideas and
             transparent pricing — usually within 24 hours.

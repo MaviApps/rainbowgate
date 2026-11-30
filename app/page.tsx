@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import TrustStrip from "@/components/TrustStrip";
+import HolidayGifting from "@/components/HolidayGifting";
 import Categories from "@/components/Categories";
 import WelcomeKit from "@/components/WelcomeKit";
 import HowItWorks from "@/components/HowItWorks";
@@ -21,6 +22,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <HolidayGifting />
       <TrustStrip />
       <Categories />
       <WelcomeKit />

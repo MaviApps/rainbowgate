@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactSection from "@/components/ContactSection";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,18 +12,13 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-bg">
-        <div className="container-px py-16 md:py-24">
-          <h1 className="max-w-3xl font-serif text-5xl leading-tight tracking-tight text-ink md:text-6xl">
-            Let&apos;s talk corporate gifts.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
-            Tell us about your requirement and we&apos;ll respond with product
-            ideas and transparent pricing — usually within 24 hours. Prefer to
-            talk? Call us or message us on WhatsApp.
-          </p>
-        </div>
-      </section>
+      <PageHeader eyebrow="Get in touch" title="Let’s talk corporate gifts.">
+        <p>
+          Tell us about your requirement and we&apos;ll respond with product
+          ideas and transparent pricing — usually within 24 hours. Prefer to
+          talk? Call us or message us on WhatsApp.
+        </p>
+      </PageHeader>
 
       <ContactSection />
     </>

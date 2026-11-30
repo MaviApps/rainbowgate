@@ -4,6 +4,13 @@ import { ArrowRight, Check, Heart, Leaf, Sparkles, Truck } from "lucide-react";
 import { formatINR, productBySlug } from "@/lib/products";
 import { asset } from "@/lib/asset";
 import LeafMotif from "./LeafMotif";
+import FestiveBackdrop from "./FestiveBackdrop";
+import StarDivider from "./StarDivider";
+import { festive } from "@/lib/festive";
+import { itemById } from "@/lib/catalog";
+import { welcomeKitId } from "@/lib/showcase";
+
+const kitPhoto = itemById(welcomeKitId);
 
 const kit = productBySlug("employee-welcome-kit");
 
@@ -25,6 +32,7 @@ const ecoBadges = [
 export default function WelcomeKit() {
   return (
     <section className="relative overflow-hidden bg-surface section-py">
+      <FestiveBackdrop tone="cream" />
       {/* Botanical accents — subtle, off to the sides */}
       <LeafMotif className="pointer-events-none absolute -right-6 -top-10 hidden h-72 w-auto rotate-[18deg] text-brand/[0.07] md:block" />
       <LeafMotif className="pointer-events-none absolute -bottom-12 -left-8 hidden h-64 w-auto -rotate-[28deg] text-brand/[0.06] lg:block" />
@@ -32,12 +40,13 @@ export default function WelcomeKit() {
       <div className="container-px relative">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Visual */}
-          <div className="relative aspect-square overflow-hidden rounded-lg shadow-md">
+          <div className="relative aspect-square overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-[#c9a961]/30">
             <Image
-              src={asset(kit?.image ?? "/products/employee-welcome-kit.svg")}
+              src={asset(kitPhoto?.image ?? kit?.image ?? "/products/employee-welcome-kit.svg")}
               alt={
-                kit?.imageAlt ??
-                "Eco-friendly employee welcome kit in recyclable kraft packaging"
+                kitPhoto
+                  ? `${kitPhoto.name} — ${kitPhoto.detail || "bamboo gift set"} in a presentation box`
+                  : kit?.imageAlt ?? "Eco-friendly employee welcome kit in recyclable kraft packaging"
               }
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
@@ -48,9 +57,15 @@ export default function WelcomeKit() {
           {/* Copy */}
           <div className="max-w-xl">
             <p className="eyebrow">Signature kit</p>
+            {festive.enabled && (
+              <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[linear-gradient(135deg,#1f4c80,#0e2340)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-light">
+                ✦ Start the new year right
+              </span>
+            )}
             <h2 className="mt-4 font-serif text-4xl tracking-tight text-ink md:text-5xl">
               The Employee Welcome Kit.
             </h2>
+            <StarDivider />
             <p className="mt-3 inline-flex items-center gap-2 font-serif text-xl text-brand">
               <Leaf className="h-5 w-5" aria-hidden="true" />
               Better for people, better for planet.

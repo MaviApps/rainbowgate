@@ -1,4 +1,15 @@
 import { Clock, IndianRupee, Leaf, Palette } from "lucide-react";
+import { festive } from "@/lib/festive";
+import FestiveBackdrop from "./FestiveBackdrop";
+import StarDivider from "./StarDivider";
+
+/** Festive icon chips — ruby, sapphire, saffron, pine. */
+const CHIPS = [
+  "bg-[linear-gradient(135deg,#9b1b30,#5c0f1f)]",
+  "bg-[linear-gradient(135deg,#1f4c80,#0e2340)]",
+  "bg-[linear-gradient(135deg,#e37416,#a24f0c)]",
+  "bg-[linear-gradient(135deg,#1b4332,#0f2a1f)]",
+];
 
 const valueProps = [
   {
@@ -25,18 +36,26 @@ const valueProps = [
 
 export default function WhyUs() {
   return (
-    <section className="section-py bg-bg">
-      <div className="container-px">
+    <section className="relative overflow-hidden section-py bg-bg">
+      <FestiveBackdrop tone="cream" />
+      <div className="container-px relative">
         <div className="max-w-2xl">
           <h2 className="font-serif text-4xl tracking-tight text-ink md:text-5xl">
             Why Rainbow Gate.
           </h2>
+          <StarDivider />
         </div>
 
         <ul className="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2">
-          {valueProps.map((prop) => (
+          {valueProps.map((prop, i) => (
             <li key={prop.title} className="flex gap-5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+              <span
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
+                  festive.enabled
+                    ? `${CHIPS[i % CHIPS.length]} text-gold-light shadow-md ring-1 ring-[#c9a961]/40`
+                    : "bg-brand/10 text-brand"
+                }`}
+              >
                 <prop.icon className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>

@@ -20,6 +20,23 @@ const config: Config = {
           soft: "var(--color-brand-soft)",
         },
         accent: "var(--color-accent)",
+        festive: {
+          DEFAULT: "var(--color-festive)",
+          deep: "var(--color-festive-deep)",
+        },
+        ruby: {
+          DEFAULT: "var(--color-festive)",
+          deep: "var(--color-ruby-deep)",
+        },
+        sapphire: {
+          DEFAULT: "var(--color-sapphire)",
+          deep: "var(--color-sapphire-deep)",
+        },
+        saffron: "var(--color-saffron)",
+        gold: {
+          DEFAULT: "var(--color-accent)",
+          light: "var(--color-gold-light)",
+        },
         border: "var(--color-border)",
       },
       fontFamily: {

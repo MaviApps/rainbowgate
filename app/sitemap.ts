@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
+import { catalogCategories } from "@/lib/catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -8,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/products", priority: 0.8 },
     { path: "/about", priority: 0.6 },
     { path: "/contact", priority: 0.7 },
+    ...catalogCategories.map((c) => ({ path: `/products/${c.slug}/`, priority: 0.7 })),
   ];
 
   return routes.map(({ path, priority }) => ({

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
 import Logo from "./Logo";
+import { festive } from "@/lib/festive";
 import { WhatsAppIcon } from "./WhatsAppFloatingButton";
 
 const navLinks = [
@@ -62,7 +63,13 @@ export default function Header() {
   }, [open, close]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+    <header
+      className={`sticky top-0 z-40 backdrop-blur ${
+        festive.enabled
+          ? "bg-[#fffdf8]/95 supports-[backdrop-filter]:bg-[#fffdf8]/85"
+          : "border-b border-border bg-white/95 supports-[backdrop-filter]:bg-white/80"
+      }`}
+    >
       <nav
         className="container-px flex h-16 items-center justify-between md:h-20"
         aria-label="Primary"
@@ -117,6 +124,7 @@ export default function Header() {
           </button>
         </div>
       </nav>
+      {festive.enabled && <div aria-hidden="true" className="rule-gold h-px" />}
 
       {/* Mobile slide-down menu */}
       {open && (
